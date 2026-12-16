@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k 大于零时 Fin 0 上有空图但无正基数顶点集，因此零绝不会进入合格集合。k 等于 1 时最小阶数为 1。",
+      "clause": "en-ramsey-definition",
+      "conclusion": "对所有着色都成立的宿主阶数组成自然数集合。该集合非空，故 sInf 给出题面所要求的最小正整数。",
+      "definitions": "r(n,n) 的定义在印刷第 82 页。有限集恰含 k 个顶点，简单图或补图上的团给出全红或全蓝的完全子图。",
+      "dependencies": "本段使用 Mathlib 的 SimpleGraph、IsClique、Finset.card 和自然数 sInf。定义中的所有参数均在目标内绑定。",
+      "hypotheses": "有限、无向、无自环的完全图上每条边只能取一种颜色。图和补图在不同顶点对上把两种颜色互斥且穷尽地编码。",
+      "nonvacuity": "有限拉姆齐定理使每个正 k 的合格集合非空。也可用经典二色递推得到充分大的有限宿主图。",
+      "quantifiers": "对每个正 k，候选 n 必须满足对 Fin n 上所有简单图都存在适当顶点集。存在量词在每种着色内部，顶点集可随着色而变。",
+      "scope_and_credit": "原始定义及候选值归功于 Paul Erdős。英文题面用 k 表示原文对角参数，以 n 表示宿主图阶数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 支持空着色，但正 k 无法由空顶点集实现。对 k 等于 1，单顶点的完全子图按定义成立。",
+      "clause": "zh-ramsey-definition",
+      "conclusion": "编码的性质是至少一个颜色中存在恰含 k 个顶点的团。外层取最小宿主阶数，正好得到同一 R(k,k)。",
+      "definitions": "把 G 的边当作红边，不同顶点间的其余边为蓝边。在 G 或其补图上为团等价于这些顶点组成单色 K_k。",
+      "dependencies": "冻结 Lean 片段绑定 G 和 S，并通过有限集到集合的强制转换给出团的顶点集合。数学定义来自论文第 4 节。",
+      "hypotheses": "中文要求固定正整数 k、完全图每条边染红或蓝。补图是简单图补图，颜色只分配给不同顶点间的边。",
+      "nonvacuity": "同一有限拉姆齐定理保证中文所说的最小正整数存在。红蓝交换让两个颜色在目标里具有相同地位。",
+      "quantifiers": "中文的“无论怎样”对应所有 G，“总能找到”对应每个 G 下存在一个有限顶点集，基数等于外层给定的 k。",
+      "scope_and_credit": "中文题面保留了 Erdős 原定义的对角性和单色条件，管理详情与原请求的中文正文逐字一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "所有自然数 k 至少为 1 是 atTop 上的最终条件。零点处的全定义表达式对是否收敛到 2 没有影响。",
+      "clause": "en-assumptions",
+      "conclusion": "忽略零这一初始下标以后，Lean 序列逐项等于英文题面实数方根序列，两者在实数中具有相同的收敛结论。",
+      "definitions": "以自然数 atTop 指定序列的取极限方式，以实数幂和实数邻域指定方根和极限的类型。",
+      "dependencies": "用 Mathlib 实数除法和 Real.rpow 表示正底数的实数方根，以自然数 atTop 和实数邻域定义收敛。",
+      "hypotheses": "每个正 k 都可将 R(k,k) 作为正实数底数，实数指数是 1 除以实数 k。图与补图实现每边恰一种颜色。",
+      "nonvacuity": "每个正 k 的拉姆齐数为正且有限，所以实数 k 次方根有通常含义，atTop 的每个尾部也都存在正下标。",
+      "quantifiers": "Tendsto 对每个实数邻域最终覆盖全部足够大的自然数 k，故与英文明示的正整数序列具有同样的尾部量化。",
+      "scope_and_credit": "英文范围来自第 4 节的有限图定义与式（2）。候选值仅绑定这一序列，并保留原文的自然数下标含义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k 等于 1 时指数为 1。只在 k 等于 0 处出现的取值差异被自然数序列的最终区间排除。",
+      "clause": "zh-assumptions",
+      "conclusion": "对每个正 k，Lean 的实数幂正是中文题面的 k 次方根。收敛目标的值在实数邻域中固定为二。",
+      "definitions": "Lean 把 R(k,k) 与 k 分别从自然数转换到实数，使用实数的倒数指数定义 k 次方根。",
+      "dependencies": "冻结片段使用 Mathlib 的 Real.rpow、自然数到实数的转换及实数除法。无需对 k 单独附加零点假设。",
+      "hypotheses": "冻结中文写明每边恰为红蓝之一，且方根与极限均在实数中。着色在图论定义里落实，类型在极限式中落实。",
+      "nonvacuity": "有限拉姆齐定理保证正 k 上的实数根都有正底数。自然数尾部含有任意大的正整数。",
+      "quantifiers": "中文的正整数下标由所有充分大的自然数描述。实数极限按每个邻域最终包含序列值的条件理解。",
+      "scope_and_credit": "中文源文、题面和假设与管理详情中的译文定位相符。本站同版 KaTeX 保留显示式的指数括号和下标结构。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "变更有限个初始项不改变趋向 2 的性质。正整数限制与 Lean 自然数 atTop 的尾部语义完全相容。",
+      "clause": "en-limit",
+      "conclusion": "证成目标可回答候选值为真，也可代入 2 回答 AA4B。否证回答候选值为假，可能原因包括发散或收敛至其他值。",
+      "definitions": "式（2）的 r(n,n) 的 1/n 次方对应已定义的 对角拉姆齐数实数根。nhds 的参数明确是实数 2。",
+      "dependencies": "AA4B 固定文件的组合定义和序列相同，结论为存在实数 L 使其收敛。此处独立断言同一序列趋于实数 2。",
+      "hypotheses": "源段在同一自然数序列中询问极限。候选值问法无额外的收敛前提，命题本身要求实际收敛到二。",
+      "nonvacuity": "序列在每个正整数处为明确的实数。常数 2 具体固定，目标可通过找到正误差且任意晚仍有超出误差的项被否证。",
+      "quantifiers": "对任一正实数误差，存在自然数阈值，使所有足够大的 k 的实数方根与 2 的距离小于该误差。",
+      "scope_and_credit": "印刷第 83 页式（2）后直接提到候选值。Bloom 第 77 题的固定状态记录指向广义求值，属于背景引文。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对上界取实数 k 次根时，绝对常数和向上取整可被一个固定乘数吸收，其 k 次根趋于一。初始有限项无关。",
+      "clause": "zh-limit",
+      "conclusion": "预印本给出所有正整数 k 上的带绝对常数及向上取整的指数上界。取根后上极限至多约 3.445083，仍大于二，单凭该界不能判断目标真假。",
+      "definitions": "中文显示式以自然数 k 趋向无穷、R(k,k) 的实数 1/k 次幂收敛到二，和目标两端滤子一致。",
+      "dependencies": "后续引文绑定 arXiv:2612.04894v1 定理 1 及第 2 节。该上界仅用于交代进展，目标是使用 Mathlib 的闭命题。",
+      "hypotheses": "原文与中文题面均使用对角二着色拉姆齐数。Chen、Fan、Wang 的定理 1 也是同一正整数参数上的二色对角上界。",
+      "nonvacuity": "上极限界与趋于二相容，也允许其它行为。精确求值需要确定实际常数，而本题证明或否证现成候选值即可回答原问。",
+      "quantifiers": "趋于二由每个实数邻域的最终性量化给出。终点是固定实数，给任意实数值加存在量词会产生另一项命题。",
+      "scope_and_credit": "定理 1 的计算机辅助上界归功于 Chen、Fan、Wang。引文未写成完整解答。主形式标签 open-question 对应 Erdős 的原问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "255064e342000dfc79d31d94ad09f1f91cb0677b6110c51e0abe65b0eb73dc45",
+  "repository": "lean4human/L4H-20261216-085307-D837-DiagonalRamseyGrowthLimitEqualsTwo",
+  "reviewer_operation": "site-review-E-r-ac_eP3ywUWqS8zeHMgFt35-34yQhBiUwLrC-5vo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对 Erdős 1988 年原作第 4 节印刷第 82 页定义与第 83 页式（2）紧接的“perhaps c = 2?”。同段分别提出极限存在性、任意精确求值和候选值二。已准入 AA4B 的固定目标仅要求存在实数极限。已提供的题库查重记录中未见任意求值的独立冻结目标。本题的证明或否证完整回答候选值子问。英中题名、题面、假设、来源以及五条管理引文与原请求一致。原文 DOI、PDF 页和作者吻合，origin 的 1988 年为引文年份。Bloom 第 77 题和固定 YAML 的 2025-08-31 开放状态覆盖广义求值，不能单独判定候选值二的状态，因此该引文作范围明确的普通背景。管理详情的 graph-theory、ramsey-theory 是学科，research-paper 是来源，open-question 是唯一主形式，erdos-problems 是专题集合。2026 年预印本定理 1 的上界兼容候选值二，普通背景引文准确体现其适用范围。",
+  "source_digest": "f91075adb6c99cd28875e9626bef6a5c89cbdaeffe64f32e34f7e46f0f9699be",
+  "target_id": "proposition"
+}

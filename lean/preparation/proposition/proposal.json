@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $k$, let $R(k,k)$ be the least positive integer $n$ such that every red–blue colouring of the edges of the complete graph $K_n$ contains a monochromatic copy of $K_k$.",
+      "id": "en-ramsey-definition",
+      "lean_fragment": "let ramsey : ℕ → ℕ := fun k =>\n  sInf {n : ℕ | ∀ G : SimpleGraph (Fin n), ∃ S : Finset (Fin n),\n    S.card = k ∧\n      (SimpleGraph.IsClique G (↑S : Set (Fin n)) ∨\n       SimpleGraph.IsClique (Gᶜ) (↑S : Set (Fin n)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $k$，令 $R(k,k)$ 为满足以下性质的最小正整数 $n$：无论怎样将完全图 $K_n$ 的每条边染成红色或蓝色，总能找到一个所有边同色的 $K_k$。",
+      "id": "zh-ramsey-definition",
+      "lean_fragment": "∀ G : SimpleGraph (Fin n), ∃ S : Finset (Fin n),\n    S.card = k ∧\n      (SimpleGraph.IsClique G (↑S : Set (Fin n)) ∨\n       SimpleGraph.IsClique (Gᶜ) (↑S : Set (Fin n)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $k$ runs through the positive integers. Every edge receives exactly one of two colours, and the roots and limit are taken in the real numbers.",
+      "id": "en-assumptions",
+      "lean_fragment": "let ramsey : ℕ → ℕ := fun k =>\n  sInf {n : ℕ | ∀ G : SimpleGraph (Fin n), ∃ S : Finset (Fin n),\n    S.card = k ∧\n      (SimpleGraph.IsClique G (↑S : Set (Fin n)) ∨\n       SimpleGraph.IsClique (Gᶜ) (↑S : Set (Fin n)))}\nFilter.Tendsto\n  (fun k : ℕ => Real.rpow (ramsey k : ℝ) (1 / (k : ℝ)))\n  Filter.atTop (nhds (2 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "下标 $k$ 遍历正整数。每条边恰好染成两种颜色中的一种，方根和极限均在实数中取。",
+      "id": "zh-assumptions",
+      "lean_fragment": "(fun k : ℕ => Real.rpow (ramsey k : ℝ) (1 / (k : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{k\\to\\infty} R(k,k)^{1/k}=2$$\nhold?\n\nImmediately after equation (2), Erdős proposes two as a possible limit. In the same paragraph he also asks whether the limit exists and asks separately for its value without specifying one. The existence question is Lean4Human problem AA4B.",
+      "id": "en-limit",
+      "lean_fragment": "Filter.Tendsto\n  (fun k : ℕ => Real.rpow (ramsey k : ℝ) (1 / (k : ℝ)))\n  Filter.atTop (nhds (2 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{k\\to\\infty} R(k,k)^{1/k}=2$$\n\nErdős 在式（2）后直接提出二这个可能的极限值。同一段还问极限是否存在，并单独要求确定极限值，该求值问题未预设答案。存在性子问是 Lean4Human 的 AA4B 题。",
+      "id": "zh-limit",
+      "lean_fragment": "Filter.atTop (nhds (2 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0b602d227afc816cf140f1d8f23a01982b78364d",
+  "reading": {
+    "en": {
+      "contribution": "This formalization fixes the candidate value using the natural-number sequence of real roots. A proof yields convergence to two and hence the existence assertion in AA4B. A disproof rules out convergence to two, with nonconvergence and convergence to a different value both possible.",
+      "credit": "Paul Erdős proposed two immediately after equation (2) on printed page 83 of his 1988 paper. Thomas F. Bloom’s Problem 77 records the broader question. In their 2026 preprint, Guantao Chen, Qiong Fan and Chunxiang Wang give an upper bound in Theorem 1.",
+      "motivation": "The real roots of the diagonal Ramsey numbers measure their exponential growth. Establishing convergence to two would identify that rate and settle the existence question.",
+      "statement": "For each positive integer $k$, let $R(k,k)$ be the least positive integer $n$ such that every red–blue colouring of the edges of the complete graph $K_n$ contains a monochromatic copy of $K_k$. Do the real $k$th roots of these diagonal Ramsey numbers converge to two? Equivalently, does\n$$\\lim_{k\\to\\infty} R(k,k)^{1/k}=2$$\nhold?\n\nImmediately after equation (2), Erdős proposes two as a possible limit. In the same paragraph he also asks whether the limit exists and asks separately for its value without specifying one. The existence question is Lean4Human problem AA4B.",
+      "title": "Is the diagonal Ramsey growth limit equal to two?"
+    },
+    "zh": {
+      "contribution": "形式化将候选值二写为实数方根序列的极限。证明可确定这个极限并推出 AA4B 所问的存在性。否证可排除收敛到二，此时仍可能不收敛，也可能收敛到另一个值。",
+      "credit": "Paul Erdős 在 1988 年论文印刷第 83 页式（2）后提出二这个候选值。Thomas F. Bloom 的第 77 题收录了更广的求值问题。Guantao Chen、Qiong Fan 和 Chunxiang Wang 在 2026 年预印本定理 1 给出上界。",
+      "motivation": "对角拉姆齐数的实数方根刻画其指数增长。证明这些方根收敛到二，将同时确定增长率并回答极限存在性问题。",
+      "statement": "对每个正整数 $k$，令 $R(k,k)$ 为满足以下性质的最小正整数 $n$：无论怎样将完全图 $K_n$ 的每条边染成红色或蓝色，总能找到一个所有边同色的 $K_k$。这些对角拉姆齐数的实数 $k$ 次方根是否收敛到二？也就是说，下面的等式是否成立？\n$$\\lim_{k\\to\\infty} R(k,k)^{1/k}=2$$\n\nErdős 在式（2）后直接提出二这个可能的极限值。同一段还问极限是否存在，并单独要求确定极限值，该求值问题未预设答案。存在性子问是 Lean4Human 的 AA4B 题。",
+      "title": "对角拉姆齐数的增长极限是否等于二？"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-085307-D837-DiagonalRamseyGrowthLimitEqualsTwo",
+  "review_scope": {
+    "boundary_cases": "正 k 时 Fin 0 的简单图存在，但没有 k 个顶点可选，故零不可能成为最小顶点数。k 等于 1 时单顶点团满足条件。序列在 k 等于 0 的取值对 atTop 无影响。",
+    "correspondence": {
+      "conclusion": "Lean 将拉姆齐数和根指数转入实数，并以自然数 atTop 到实数 2 的邻域表达收敛。这个命题正是式（2）中 c 等于 2 的候选值问法。",
+      "correspondence": "核验了英中原稿、解码请求和管理详情。KaTeX 0.19.1 渲染每种语言的七处题面公式和一处假设公式，显示式保留趋向无穷的下标、指数 1/k 和等号右侧的 2。",
+      "definitions": "对有限完全图的每条无向边，红边对应简单图的邻接边，蓝边对应补图的邻接边。顶点集恰有 k 个元素的红团或蓝团对应题面的单色 K_k。sInf 在非空的自然数集合上取最小顶点数。",
+      "hypotheses": "英中文本均要求正整数 k、最小正整数 n、每条边恰为红蓝之一，以及实数根与实数极限。有限拉姆齐定理保证对每个正 k 有可用的有限顶点数。",
+      "reviewer": "site-review-E-r-ac_eP3ywUWqS8zeHMgFt35-34yQhBiUwLrC-5vo",
+      "scope": "批准的是候选值子问。AA4B 已准入的命题以存在量词绑定实数极限。独立求出任意真实极限值的要求仍未独立冻结，否证本题只排除值 2。Chen、Fan、Wang 的上界适用于同一序列的上极限。",
+      "source_statement": "Erdős 在第 4 节印刷第 82 页定义对角拉姆齐数，在印刷第 83 页以式（2）写出实数方根的极限，并紧接着明确问“perhaps c = 2?”。"
+    },
+    "dependencies": "目标导入 Mathlib，使用简单图与补图、有限集基数、自然数下确界、实数幂及滤子。AA4B 和 2026 年预印本为相关登记和文献依据。有限拉姆齐定理用于解释定义的非空性。",
+    "domains": "k 和 n 的组合参数取自然数，原题使用其正整数部分。顶点为 Fin n，候选顶点集为有限集，幂运算和极限的值域为实数。",
+    "nonvacuity": "有限拉姆齐定理保证每个正整数 k 的合格顶点数集合非空，且自然数良序给出最小元。自然数 atTop 包含无界尾部，收敛断言有实际内容。",
+    "preparer": "site-publication-0b602d227afc816cf140f1d8f23a01982b78364d",
+    "reviewer": "site-review-E-r-ac_eP3ywUWqS8zeHMgFt35-34yQhBiUwLrC-5vo",
+    "source_sha256": "f91075adb6c99cd28875e9626bef6a5c89cbdaeffe64f32e34f7e46f0f9699be",
+    "target_digest": "e279b5ea7bc94b2532c0578a8e468221f77a9b3c92ea52b91f07bb6b678aa5d4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 4, printed page 83, the question immediately after equation (2) asking whether the limit equals two.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the specific question in the cited 1988 paper. Guantao Chen, Qiong Fan and Chunxiang Wang give a later upper bound in Theorem 1 of their 2026 preprint.",
+    "revision": "0b602d227afc816cf140f1d8f23a01982b78364d",
+    "sha256": "f91075adb6c99cd28875e9626bef6a5c89cbdaeffe64f32e34f7e46f0f9699be"
+  },
+  "source_digest": "f91075adb6c99cd28875e9626bef6a5c89cbdaeffe64f32e34f7e46f0f9699be",
+  "sources": {
+    "README.md": {
+      "sha256": "f91075adb6c99cd28875e9626bef6a5c89cbdaeffe64f32e34f7e46f0f9699be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet ramsey : ℕ → ℕ := fun k =>\n  sInf {n : ℕ | ∀ G : SimpleGraph (Fin n), ∃ S : Finset (Fin n),\n    S.card = k ∧\n      (SimpleGraph.IsClique G (↑S : Set (Fin n)) ∨\n       SimpleGraph.IsClique (Gᶜ) (↑S : Set (Fin n)))}\nFilter.Tendsto\n  (fun k : ℕ => Real.rpow (ramsey k : ℝ) (1 / (k : ℝ)))\n  Filter.atTop (nhds (2 : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "e279b5ea7bc94b2532c0578a8e468221f77a9b3c92ea52b91f07bb6b678aa5d4"
+  },
+  "target_id": "proposition"
+}
