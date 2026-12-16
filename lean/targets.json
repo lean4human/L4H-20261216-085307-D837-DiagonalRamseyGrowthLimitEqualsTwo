@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e279b5ea7bc94b2532c0578a8e468221f77a9b3c92ea52b91f07bb6b678aa5d4",
-      "source": {
-        "revision": "0b602d227afc816cf140f1d8f23a01982b78364d",
-        "path": "README.md",
-        "sha256": "f91075adb6c99cd28875e9626bef6a5c89cbdaeffe64f32e34f7e46f0f9699be",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section 4, printed page 83, the question immediately after equation (2) asking whether the limit equals two.",
-        "prior_credit": "Paul Erdős posed the specific question in the cited 1988 paper. Guantao Chen, Qiong Fan and Chunxiang Wang give a later upper bound in Theorem 1 of their 2026 preprint."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $k$, let $R(k,k)$ be the least positive integer $n$ such that every red–blue colouring of the edges of the complete graph $K_n$ contains a monochromatic copy of $K_k$. Do the real $k$th roots of these diagonal Ramsey numbers converge to two? Equivalently, does\n$$\\lim_{k\\to\\infty} R(k,k)^{1/k}=2$$\nhold?\n\nImmediately after equation (2), Erdős proposes two as a possible limit. In the same paragraph he also asks whether the limit exists and asks separately for its value without specifying one. The existence question is Lean4Human problem AA4B.",
@@ -35,7 +23,43 @@
           "title": "对角拉姆齐数的增长极限是否等于二？",
           "value": "这个命题将 Erdős 提出的指数增长率精确写成可证可否证的命题。证明将同时确立收敛和极限值，否证将排除他提出的增长率。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "正 k 时 Fin 0 的简单图存在，但没有 k 个顶点可选，故零不可能成为最小顶点数。k 等于 1 时单顶点团满足条件。序列在 k 等于 0 的取值对 atTop 无影响。",
+        "correspondence": {
+          "conclusion": "Lean 将拉姆齐数和根指数转入实数，并以自然数 atTop 到实数 2 的邻域表达收敛。这个命题正是式（2）中 c 等于 2 的候选值问法。",
+          "correspondence": "核验了英中原稿、解码请求和管理详情。KaTeX 0.19.1 渲染每种语言的七处题面公式和一处假设公式，显示式保留趋向无穷的下标、指数 1/k 和等号右侧的 2。",
+          "definitions": "对有限完全图的每条无向边，红边对应简单图的邻接边，蓝边对应补图的邻接边。顶点集恰有 k 个元素的红团或蓝团对应题面的单色 K_k。sInf 在非空的自然数集合上取最小顶点数。",
+          "hypotheses": "英中文本均要求正整数 k、最小正整数 n、每条边恰为红蓝之一，以及实数根与实数极限。有限拉姆齐定理保证对每个正 k 有可用的有限顶点数。",
+          "reviewer": "site-review-E-r-ac_eP3ywUWqS8zeHMgFt35-34yQhBiUwLrC-5vo",
+          "scope": "批准的是候选值子问。AA4B 已准入的命题以存在量词绑定实数极限。独立求出任意真实极限值的要求仍未独立冻结，否证本题只排除值 2。Chen、Fan、Wang 的上界适用于同一序列的上极限。",
+          "source_statement": "Erdős 在第 4 节印刷第 82 页定义对角拉姆齐数，在印刷第 83 页以式（2）写出实数方根的极限，并紧接着明确问“perhaps c = 2?”。"
+        },
+        "dependencies": "目标导入 Mathlib，使用简单图与补图、有限集基数、自然数下确界、实数幂及滤子。AA4B 和 2026 年预印本为相关登记和文献依据。有限拉姆齐定理用于解释定义的非空性。",
+        "domains": "k 和 n 的组合参数取自然数，原题使用其正整数部分。顶点为 Fin n，候选顶点集为有限集，幂运算和极限的值域为实数。",
+        "evidence": {
+          "audit_sha256": "a9b9f464c91e8f8e66b09b6c1cb32e3569cb23007153c1f830b7f59ae80e85f3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "255064e342000dfc79d31d94ad09f1f91cb0677b6110c51e0abe65b0eb73dc45"
+        },
+        "nonvacuity": "有限拉姆齐定理保证每个正整数 k 的合格顶点数集合非空，且自然数良序给出最小元。自然数 atTop 包含无界尾部，收敛断言有实际内容。",
+        "preparer": "site-publication-0b602d227afc816cf140f1d8f23a01982b78364d",
+        "reviewer": "site-review-E-r-ac_eP3ywUWqS8zeHMgFt35-34yQhBiUwLrC-5vo",
+        "source_sha256": "f91075adb6c99cd28875e9626bef6a5c89cbdaeffe64f32e34f7e46f0f9699be",
+        "target_digest": "e279b5ea7bc94b2532c0578a8e468221f77a9b3c92ea52b91f07bb6b678aa5d4"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 4, printed page 83, the question immediately after equation (2) asking whether the limit equals two.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the specific question in the cited 1988 paper. Guantao Chen, Qiong Fan and Chunxiang Wang give a later upper bound in Theorem 1 of their 2026 preprint.",
+        "revision": "0b602d227afc816cf140f1d8f23a01982b78364d",
+        "sha256": "f91075adb6c99cd28875e9626bef6a5c89cbdaeffe64f32e34f7e46f0f9699be"
+      },
+      "state": "ready",
+      "target_digest": "e279b5ea7bc94b2532c0578a8e468221f77a9b3c92ea52b91f07bb6b678aa5d4"
     }
   }
 }
